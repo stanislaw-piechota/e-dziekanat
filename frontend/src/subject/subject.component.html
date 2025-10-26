@@ -1,0 +1,68 @@
+<button (click)="logOut()" class="absolute top-0 right-0">Log out</button>
+<p-tabs [(value)]="tabIndex" (valueChange)="onTabChange($event)" class="w-full">
+  <p-tablist class="w-70 absolute top-0 left-0">
+    <p-tab [value]="0">General</p-tab>
+    <p-tab [value]="1">Students</p-tab>
+    <p-tab [value]="2">Teachers</p-tab>
+  </p-tablist>
+  <p-tabpanels class="w-full">
+    <p-tabpanel [value]="0">
+      <app-profile-info [details]="subjectDetails" [header]="`Subject details`" class="*:mb-0" />
+    </p-tabpanel>
+    <p-tabpanel [value]="1">
+      <div class="w-full flex flex-col justify-center items-center">
+        <div class="font-bold text-3xl mb-10 flex items-center">
+          <span>Students</span>
+          <app-user-search [subject]="subject!" [values]="availableStudents"
+                              [layout]="studentLayout" [callback]="enrollStudent"/>
+        </div>
+        <app-filter [values]="subject?.students" #studentFilter
+          [optScheme]="['$id', ' ', '$firstName', ' ', '$lastName']" />
+        <div class="w-full flex justify-center flex-wrap gap-10" *ngIf="subject?.students?.length">
+          <p-accordion class="w-full" [(value)]="studentTabIndex"
+                       (valueChange)="onStudentTabChange($event)">
+            @for (student of studentFilter.filteredValues; track student.id; let i=$index) {
+              <app-student-card [student]="student" [index]="i" [subject]="subject!" />
+            }
+          </p-accordion>
+        </div>
+      </div>
+    </p-tabpanel>
+    <p-tabpanel [value]="2">
+      <div class="w-full flex flex-col justify-center items-center">
+        <div class="font-bold text-3xl mb-10 flex items-center">
+          <span>Teachers</span>
+          <app-user-search [subject]="subject!" [values]="availableTeachers"
+                      [layout]="teacherLayout" [callback]="enrollTeacher" *ngIf="isAdmin"/>
+        </div>
+        <app-filter [values]="subject?.teachers" #teacherFilter [showError]="false"
+                    [optScheme]="['$firstName', ' ', '$lastName', ' (', '$email', ')']" />
+        <p-table [value]="teacherFilter.filteredValues!" class="w-full">
+          <ng-template #header>
+            <tr>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Title</th>
+              <th>Email</th>
+              <th>Contact Hours</th>
+              <th *ngIf="isAdmin">Options</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-teacher>
+            <tr class="w-full" *ngIf="teacher !== null">
+              <td>{{teacher.firstName}}</td>
+              <td>{{teacher.lastName}}</td>
+              <td>{{teacher.title}}</td>
+              <td><a href="mailto:{{teacher.email}}">{{teacher.email}}</a></td>
+              <td>{{teacher.contactHours}}</td>
+              <td *ngIf="isAdmin">
+                <app-teacher-remove-button [teacher]="teacher" [subject]="subject!" />
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        <h1 *ngIf="!teacherFilter.filteredValues?.length" class="font-bold text-xl text-center mt-10">No teachers found</h1>
+      </div>
+    </p-tabpanel>
+  </p-tabpanels>
+</p-tabs>

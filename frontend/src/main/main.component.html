@@ -1,0 +1,12 @@
+<h1 class="font-bold text-4xl">
+  <span *ngIf="!loggedIn">Welcome to the university</span>
+  <span *ngIf="loggedIn">Welcome, {{email}}</span>
+</h1>
+<div class="flex justify-around w-full">
+  <a href="/{{!loggedIn ? 'login': redirectPath}}">
+    <button>
+      <span *ngIf="loggedIn">Dashboard</span>
+      <span *ngIf="!loggedIn">Sign in</span>
+    </button>
+  </a>
+</div>

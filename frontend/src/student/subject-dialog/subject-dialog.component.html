@@ -1,0 +1,60 @@
+<div class="{{outerDivClass}}">
+  <p-card styleClass="hover:bg-[#fafafa]! text-center h-40 justify-center transition-all duration-300 shadow-xl!"
+          (click)="showDialog()" header="{{subject.name}} ({{subject.id}})">
+    <p *ngIf="subject.teachers!.length">
+      {{subject.teachers![0].firstName}} {{subject.teachers![0].lastName}}, {{subject.teachers![0].title}}
+    </p>
+  </p-card>
+</div>
+<p-dialog styleClass="size-3/4 p-10" header="{{subject.name}} ({{subject.id}})" [(visible)]="dialogVisible" [modal]="true"
+          [draggable]="false" [closeOnEscape]="true" [dismissableMask]="true">
+  <h1 class="font-bold text-xl">Lecturers:</h1>
+  <ul class="list-disc pl-5 my-10" *ngIf="subject.teachers?.length">
+    <li *ngFor="let teacher of subject.teachers">
+      {{teacher.firstName}} {{teacher.lastName}}, {{teacher.title}} (contact hours: {{teacher.contactHours}})
+    </li>
+  </ul>
+  <h1 class="font-bold text-lg my-10" *ngIf="!subject.teachers?.length">Lecturers are not known yet</h1>
+  <hr />
+  <h1 class="font-bold text-xl my-10">Grades</h1>
+  <p-table [value]="grades" class="w-full" *ngIf="grades.length">
+    <ng-template #header>
+      <tr>
+        <th>ID</th>
+        <th>Grade</th>
+        <th>Weight</th>
+        <th>Teacher</th>
+        <th>Assignment</th>
+        <th>Comment</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-grade>
+      <tr>
+        <td>{{grade.id}}</td>
+        <td>{{grade.value}}</td>
+        <td>{{grade.weight}}</td>
+        <td *ngIf="grade.teacher">{{grade.teacher.firstName}} {{grade.teacher.lastName}} {{grade.teacher.title}}</td>
+        <td *ngIf="!grade.teacher">-</td>
+        <td>{{grade.assignment}}</td>
+        <td>{{grade.comment}}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+  <h1 class="font-bold text-lg my-5" *ngIf="!grades.length">
+    There are no grades yet</h1>
+  <h1 class="font-bold text-lg my-10">Course average: {{courseMean}}</h1>
+  <hr />
+  <h1 class="font-bold text-xl my-10">Other participants</h1>
+  <h1 class="font-bold text-lg my-5" *ngIf="subject.students?.length! <= 1">You are the only participant</h1>
+  <div class="flex w-full flex-wrap" *ngIf="subject.students?.length! > 1">
+    <ul class="list-disc pl-5">
+      @for (otherStudent of subject.students; track otherStudent) {
+        <li *ngIf="student?.email !== otherStudent.email">
+          <a href="mailto:{{otherStudent.email}}">
+            {{otherStudent.firstName}} {{otherStudent.lastName}}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</p-dialog>

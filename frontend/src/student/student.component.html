@@ -1,0 +1,10 @@
+<button (click)="logOut()" class="absolute top-0 right-0">Log out</button>
+<app-profile-info [details]="profileDetails" />
+<div class="w-full flex flex-col justify-center items-center">
+  <h1 class="font-bold text-3xl mb-10">Courses</h1>
+  <ng-template #valueTemplate let-value>
+    <app-subject-dialog [subject]="value" [student]="student!" />
+  </ng-template>
+  <app-filter [values]="student?.subjects!" [valueTemplate]="valueTemplate">
+  </app-filter>
+</div>

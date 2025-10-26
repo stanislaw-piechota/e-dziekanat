@@ -1,0 +1,22 @@
+<div class="flex w-full justify-around items-center mb-10 text-lg">
+  <div class="flex w-1/2 justify-center items-center gap-10">
+    <span>Search:</span>
+    <p-auto-complete class="subject-filter w-full **:first:w-full!" panelStyleClass="customPanel"
+                     [suggestions]="filteredOptions" (submit)="handleFilterNameChange($event)"
+                     (onSelect)="handleFilterNameChange($event)"
+                     (completeMethod)="handleCompleteFilterName($event)" (input)="handleFilterNameChange($event)"
+                     placeholder="Filter" [forceSelection]="true" />
+  </div>
+  <div class="flex w-auto justify-center items-center gap-10">
+    <span>Sort:</span>
+    <p-select-button [options]="sortingOptions"
+      (onOptionClick)="changeSortingOption($event)"/>
+  </div>
+</div>
+
+  <div class="flex gap-10 justify-center flex-wrap" *ngIf="filteredValues?.length">
+    @for (value of filteredValues; track value; let i=$index) {
+      <ng-container *ngTemplateOutlet="valueTemplate; context: { $implicit: value, index: i}"></ng-container>
+    }
+  </div>
+  <h3 class="font-bold text-xl text-center" *ngIf="!filteredValues?.length && showError">Nothing found</h3>

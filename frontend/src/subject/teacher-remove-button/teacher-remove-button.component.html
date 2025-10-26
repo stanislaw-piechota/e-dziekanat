@@ -1,0 +1,19 @@
+<button class="p-0! size-8! rounded-full! flex justify-center items-center"
+        pTooltip="Remove teacher from the subject" showDelay="1000" hideDelay="300"
+        (click)="showDialog()"
+>
+  <mat-icon>delete</mat-icon>
+</button>
+
+<p-dialog header="Are you sure?" [modal]="true" [(visible)]="dialogOpen"
+          [dismissableMask]="true" [closeOnEscape]="true" (onHide)="hideDialog()">
+  <b>ALL</b> grades of <b>ALL</b> students in this subject issued by this teacher will
+  have blank in the field <b>teacher</b>
+  <ng-template #footer>
+    <button class="p-0! size-10! rounded-full! mr-5 flex justify-center items-center"
+            pTooltip="Remove student from the subject" showDelay="1000" hideDelay="300"
+            (click)="removeTeacher()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </ng-template>
+</p-dialog>

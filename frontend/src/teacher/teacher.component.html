@@ -1,0 +1,18 @@
+<button (click)="logOut()" class="absolute top-0 right-0">Log out</button>
+<app-profile-info [details]="profileDetails" />
+<div class="w-full flex flex-col justify-center items-center">
+  <h1 class="font-bold text-3xl mb-10">Courses</h1>
+  <ng-template #valuesTemplate let-value>
+    <div class="w-1/4">
+      <a [routerLink]="['/subject', value.id]">
+        <p-card styleClass="hover:bg-[#fafafa]! text-center h-40 justify-center transition-all duration-300 shadow-xl!"
+                header="{{value.name}} ({{value.id}})">
+
+          {{value.teachers![0].firstName}} {{value.teachers![0].lastName}}, {{value.teachers![0].title}}
+        </p-card>
+      </a>
+    </div>
+  </ng-template>
+
+  <app-filter [values]="teacher?.subjects" [valueTemplate]="valuesTemplate" />
+</div>

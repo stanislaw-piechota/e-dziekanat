@@ -1,0 +1,141 @@
+<button (click)="logOut()" class="absolute top-0 right-0">Log out</button>
+<p-tabs [(value)]="tabIndex" (valueChange)="onTabChange($event)" class="w-full">
+  <p-tablist class="w-70 absolute top-0 left-0">
+    <p-tab [value]="0">Subjects</p-tab>
+    <p-tab [value]="1">Students</p-tab>
+    <p-tab [value]="2">Teachers</p-tab>
+  </p-tablist>
+  <p-tabpanels class="w-full mt-20">
+    <p-tabpanel [value]="0">
+      <ng-template #valuesTemplate let-value>
+        <div class="w-1/4">
+          <a [routerLink]="['/subject', value.id]">
+            <p-card styleClass="hover:bg-[#fafafa]! text-center h-40 justify-center transition-all duration-300 shadow-xl!"
+                    header="{{value.name}} ({{value.id}})">
+
+              <span *ngIf="value.teachers.length">
+                {{value.teachers![0].firstName}} {{value.teachers![0].lastName}}, {{value.teachers![0].title}}
+              </span>
+            </p-card>
+          </a>
+        </div>
+      </ng-template>
+      <app-filter [values]="subjects" [valueTemplate]="valuesTemplate" />
+    </p-tabpanel>
+    <p-tabpanel [value]="1">
+      <div class="font-bold text-3xl mb-10 flex justify-center items-center">
+        <span>Students</span>
+        <button class="p-0! size-10! ml-5 rounded-full! mr-2 flex justify-center items-center"
+                pTooltip="Register a new student" showDelay="1000" hideDelay="300"
+                (click)="registerStudent.showDialog()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      <app-filter [values]="students" #allStudentsFilter [showError]="false"
+                  [optScheme]="['$firstName', ' ', '$lastName', ' (', '$id', ')']" />
+      <p-table [value]="allStudentsFilter.filteredValues!" class="min-w-full overflow-x-scroll">
+        <ng-template #header>
+          <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Major</th>
+            <th>Semester</th>
+            <th>Subjects</th>
+            <th>Operations</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-student>
+          <tr class="w-full h-10!">
+            <td>{{student.id}}</td>
+            <td>{{student.firstName}}</td>
+            <td>{{student.lastName}}</td>
+            <td><a href="mailto:{{student.email}}">{{student.email}}</a></td>
+            <td>{{student.major}}</td>
+            <td>{{student.semester}}</td>
+            <td>
+              <span *ngFor="let subject of student.subjects">
+                <a [routerLink]="'/subject/'+subject.id">{{subject.name}} ({{subject.id}});</a><br/></span>
+            </td>
+            <td>
+              <div class="size-full flex justify-center items-center">
+                <button class="p-0! size-8! rounded-full! mr-2 flex justify-center items-center"
+                        pTooltip="Edit student" showDelay="1000" hideDelay="300"
+                        (click)="updateStudent.showDialog(student)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="p-0! size-8! rounded-full! flex justify-center items-center"
+                        pTooltip="Delete student" showDelay="1000" hideDelay="300" (click)="deleteStudent(student.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <h1 *ngIf="!allStudentsFilter.filteredValues?.length" class="font-bold text-xl text-center mt-10">No students found</h1>
+    </p-tabpanel>
+    <p-tabpanel [value]="2">
+      <div class="font-bold text-3xl mb-10 flex justify-center items-center">
+        <span>Teacher</span>
+        <button class="p-0! size-10! ml-5 rounded-full! mr-2 flex justify-center items-center"
+                pTooltip="Register a new teacher" showDelay="1000" hideDelay="300"
+                (click)="registerTeacher.showDialog()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      <app-filter [values]="teachers" #allTeacherFilter [showError]="false"
+                  [optScheme]="['$firstName', ' ', '$lastName', ' (', '$email', ')']" />
+      <p-table [value]="allTeacherFilter.filteredValues!" class="min-w-full overflow-x-scroll">
+        <ng-template #header>
+          <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Title</th>
+            <th>Contact Hours</th>
+            <th>Subjects</th>
+            <th>Operations</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-teacher>
+          <tr class="w-full h-10!">
+            <td>{{teacher.id}}</td>
+            <td>{{teacher.firstName}}</td>
+            <td>{{teacher.lastName}}</td>
+            <td><a href="mailto:{{teacher.email}}">{{teacher.email}}</a></td>
+            <td>{{teacher.title}}</td>
+            <td>{{teacher.contactHours}}</td>
+            <td>
+              <span *ngFor="let subject of teacher.subjects">
+                <a [routerLink]="'/subject/'+subject.id">{{subject.name}} ({{subject.id}});</a><br/></span>
+            </td>
+            <td>
+              <div class="size-full flex justify-center items-center">
+                <button class="p-0! size-8! rounded-full! mr-2 flex justify-center items-center"
+                        pTooltip="Edit student" showDelay="1000" hideDelay="300"
+                        (click)="updateTeacher.showDialog(teacher)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="p-0! size-8! rounded-full! flex justify-center items-center"
+                        pTooltip="Delete student" showDelay="1000" hideDelay="300" (click)="deleteTeacher(teacher.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <h1 *ngIf="!allStudentsFilter.filteredValues?.length" class="font-bold text-xl text-center mt-10">No teachers found</h1>
+    </p-tabpanel>
+  </p-tabpanels>
+</p-tabs>
+
+<app-register-dialog #registerStudent [callback]="registerStudentFunc" />
+<app-register-dialog #updateStudent [callback]="updateStudentFunc" [updateForm]="true"/>
+<app-register-dialog #registerTeacher [callback]="registerTeacherFunc"
+                     [isStudentForm]="false"/>
+<app-register-dialog #updateTeacher [callback]="updateTeacherFunc" [updateForm]="true"
+                     [isStudentForm]="false"/>

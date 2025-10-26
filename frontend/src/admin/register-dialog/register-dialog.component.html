@@ -1,0 +1,48 @@
+<p-dialog [(visible)]="dialogOpen" [modal]="true" [closable]="true" [dismissableMask]="true"
+          [closeOnEscape]="true" [closeButtonProps]="{style: {display: 'none'}}" styleClass="size-3/4 p-10"
+          header="Register a new student">
+  <p-float-label class="mt-10 mb-5 w-full *:w-full">
+    <input pInputText id="email" [(ngModel)]="data['email']" name="email" required type="email"/>
+    <label for="weight">Email</label>
+  </p-float-label>
+  <p class="text-red-800" *ngIf="error.email">{{error.email}}</p>
+  <p-float-label class="my-10 w-full *:w-full" *ngIf="!updateForm">
+    <input pInputText id="password" [(ngModel)]="data['password']" name="password" required type="password"/>
+    <label for="weight">Password</label>
+  </p-float-label>
+  <span class="text-red-800" *ngIf="error.password">{{error.password}}</span>
+  <p-float-label class="my-10 w-full *:w-full">
+    <input pInputText id="firstName" [(ngModel)]="data['firstName']" name="firstName" required type="text"/>
+    <label for="weight">First Name</label>
+  </p-float-label>
+  <span class="text-red-800" *ngIf="error.firstName">{{error.firstName}}</span>
+  <p-float-label class="my-10 w-full *:w-full">
+    <input pInputText id="lastName" [(ngModel)]="data['lastName']" name="lastName" required type="text"/>
+    <label for="weight">Last Name</label>
+  </p-float-label>
+  <span class="text-red-800" *ngIf="error.lastName">{{error.lastName}}</span>
+  <p-float-label class="my-10 w-full *:w-full" *ngIf="isStudentForm">
+    <input pInputText id="major" [(ngModel)]="data['major']" name="major" required type="text"/>
+    <label for="weight">Major</label>
+  </p-float-label>
+  <span class="text-red-800" *ngIf="error.major && isStudentForm" >{{error.major}}</span>
+  <p-float-label class="my-10 w-50 *:w-full" *ngIf="isStudentForm">
+    <input pInputText id="semester" [(ngModel)]="data['semester']" name="semester" required type="number"/>
+    <label for="weight">Semester</label>
+  </p-float-label>
+  <span class="text-red-800" *ngIf="error.semester && isStudentForm">{{error.semester}}</span>
+  <p-float-label class="my-10 w-full *:w-full" *ngIf="!isStudentForm">
+    <input pInputText id="title" [(ngModel)]="data['title']" name="title" required type="text"/>
+    <label for="weight">Title</label>
+  </p-float-label>
+  <span class="text-red-800" *ngIf="error.title && !isStudentForm">{{error.title}}</span>
+  <p-float-label class="my-10 w-50 *:w-full" *ngIf="!isStudentForm">
+    <input pInputText id="contactHours" [(ngModel)]="data['contactHours']" name="contactHours" required type="text"/>
+    <label for="weight">Contact Hours</label>
+  </p-float-label>
+  <span class="text-red-800" *ngIf="error.contactHours && !isStudentForm">{{error.contactHours}}</span>
+  <ng-template #footer>
+    <p-button (click)="hideDialog()">Cancel</p-button>
+    <p-button (click)="handleCallback()">{{updateForm ? 'Update' : 'Register'}}</p-button>
+  </ng-template>
+</p-dialog>

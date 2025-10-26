@@ -1,0 +1,19 @@
+<h1 *ngIf="!loggedIn" class="font-bold text-4xl">Login to access the platform</h1>
+<h1 *ngIf="loggedIn" class="font-bold text-4xl">Sign out</h1>
+<form (ngSubmit)="onSubmit()" *ngIf="!loggedIn" class="h-1/2 w-full flex flex-col p-20 justify-center items-center">
+  <label for="email" class="flex justify-between items-center mb-10 w-full">
+    Email:
+    <input type="email" [(ngModel)]="email" name="email" required
+           class="ml-5 w-full p-5 border-black border-2 rounded-4xl text-center text-lg" />
+  </label>
+  <span class="error-msg" *ngIf="emailError">{{emailError}}</span>
+  <label for="password" class="flex justify-between items-center mb-10 w-full">
+    Password:
+    <input type="password" [(ngModel)]="password" name="password" required
+           class="ml-5 w-full p-5 border-black border-2 rounded-4xl text-center text-lg"/>
+  </label>
+  <span class="error-msg" *ngIf="passwordError">{{passwordError}}</span>
+  <button type="submit" class="w-1/2">Login</button>
+  <p class="error-msg" *ngIf="error">{{error}}</p>
+</form>
+<button *ngIf="loggedIn" (click)="signOut()" class="w-1/2">Sign out</button>

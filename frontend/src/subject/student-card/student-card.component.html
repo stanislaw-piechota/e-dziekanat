@@ -1,0 +1,112 @@
+<p-accordion-panel [value]="index">
+  <p-accordion-header>
+    <span class="mr-auto">{{student.id}} {{student.firstName}} {{student.lastName}}</span>
+    <button class="p-0! size-10! ml-auto rounded-full! mr-2 flex justify-center items-center"
+            pTooltip="Add a grade" showDelay="1000" hideDelay="300" (click)="showAddGradeDialog($event)"
+            *ngIf="isTeacher">
+      <mat-icon>add</mat-icon>
+    </button>
+    <button class="p-0! size-10! rounded-full! mr-5 flex justify-center items-center"
+            pTooltip="Remove student from the subject" showDelay="1000" hideDelay="300"
+            (click)="showRemoveStudentDialog($event)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </p-accordion-header>
+  <p-accordion-content>
+      <p-table [value]="[student]" styleClass="pb-15">
+        <ng-template #header>
+          <tr>
+            <th>Student no</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Major</th>
+            <th>Semester</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-student>
+          <tr>
+            <td>{{student.id}}</td>
+            <td>{{student.firstName}}</td>
+            <td>{{student.lastName}}</td>
+            <td>{{student.email}}</td>
+            <td>{{student.major}}</td>
+            <td>{{student.semester}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <p-table [value]="grades" class="w-full" *ngIf="grades?.length && isTeacher">
+        <ng-template #header>
+          <tr>
+            <th>Grade</th>
+            <th>Weight</th>
+            <th>Teacher</th>
+            <th>Assignment</th>
+            <th>Comment</th>
+            <th>Operations</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-grade>
+          <tr>
+            <td>{{grade.value}}</td>
+            <td>{{grade.weight}}</td>
+            <td *ngIf="grade.teacher">
+              {{grade.teacher.firstName}} {{grade.teacher.lastName}} {{grade.teacher.title}}</td>
+            <td *ngIf="!grade.teacher">-</td>
+            <td>{{grade.assignment}}</td>
+            <td>{{grade.comment}}</td>
+            <td class="flex" *ngIf="grade.teacher && email === grade.teacher.email!">
+              <button class="p-0! size-8! rounded-full! mr-2 flex justify-center items-center"
+                      pTooltip="Edit a grade" showDelay="1000" hideDelay="300" (click)="startEditGradeDialog(grade)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button class="p-0! size-8! rounded-full! flex justify-center items-center"
+                      pTooltip="Delete grade" showDelay="1000" hideDelay="300"
+                      (click)="deleteGrade(grade.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+            <td *ngIf="!grade.teacher || email !== grade.teacher.email!"> </td>
+          </tr>
+        </ng-template>
+      </p-table>
+  </p-accordion-content>
+</p-accordion-panel>
+
+<p-dialog header="Grade {{student.firstName}} {{student.lastName}}" [modal]="true" [(visible)]="addGradeDialogOpened"
+  styleClass="size-3/4 p-5" (onHide)="hideGradeDialog()" [closeOnEscape]="false" [closable]="false">
+  <p-select [options]="availableGrades" [(ngModel)]="grade" placeholder="Select a grade" class="w-full mb-10" required />
+  <span class="text-red-800 mb-10" *ngIf="error?.grade">{{error.grade}}</span>
+  <p-float-label class="mb-10 w-full *:w-full">
+    <input pInputText id="weight" [(ngModel)]="weight" [min]="0" [max]="1" required type="number"/>
+    <label for="weight">Weight</label>
+    <span class="text-red-800 mb-10" *ngIf="error?.weight">{{error.weight}}</span>
+  </p-float-label>
+  <p-float-label class="w-full mb-10 *:w-full">
+    <textarea rows="2" id="assignment" pTextarea required [(ngModel)]="assignment"></textarea>
+    <label for="assignment">Assignment</label>
+    <span class="text-red-800 mb-10" *ngIf="error?.assignment">{{error.assignment}}</span>
+  </p-float-label>
+  <p-float-label class="w-full *:w-full">
+    <textarea rows="2" id="comment" pTextarea [(ngModel)]="comment"></textarea>
+    <label for="comment">Comment</label>
+    <span class="text-red-800 mb-10" *ngIf="error?.comment">{{error.comment}}</span>
+  </p-float-label>
+  <span class="text-red-800 mb-10" *ngIf="error?.message">{{error.message}}</span>
+  <ng-template #footer>
+    <p-button label="Cancel" (click)="hideGradeDialog()" />
+    <p-button label="Save" (click)="gradeCallback()" />
+  </ng-template>
+</p-dialog>
+
+<p-dialog header="Are you sure?" [modal]="true" [(visible)]="removeStudentDialogOpened"
+  [dismissableMask]="true" [closeOnEscape]="true" (onHide)="hideRemoveStudentDialog()">
+  This operation will erase <b>ALL</b> grades of Student {{student.id}} connected to that subject!
+  <ng-template #footer>
+    <button class="p-0! size-10! rounded-full! mr-5 flex justify-center items-center"
+            pTooltip="Remove student from the subject" showDelay="1000" hideDelay="300"
+            (click)="removeStudent()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@plugin "tailwindcss-primeui";
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, app-root {
+  height: 100%;
+  margin: 0;
+}
+
+button {
+  padding: calc(5 * var(--spacing)) calc(10 * var(--spacing));
+  background-color: var(--color-red-800);
+  color: white;
+  font-size: var(--text-xl);
+  border-radius: var(--radius-2xl);
+  transition: all;
+  transition-duration: 0.3s;
+}
+
+button:hover {
+  background-color: var(--color-red-700);
+  cursor: pointer;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

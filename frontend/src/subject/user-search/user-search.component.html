@@ -1,0 +1,29 @@
+<button class="p-0! size-10! ml-5 rounded-full! mr-2 flex justify-center items-center"
+        pTooltip="Add a user to the subject" showDelay="1000" hideDelay="300" (click)="showAssignStudentDialog($event)">
+  <mat-icon>add</mat-icon>
+</button>
+
+<p-dialog styleClass="size-3/4" header="Choose user" [modal]="true" [closeOnEscape]="true" [dismissableMask]="true"
+          [(visible)]="assignStudentDialogOpen" [closable]="true" (onHide)="hideAssignStudentDialog()">
+  <app-filter [values]="values" #filterComponent
+              [optScheme]="['$id', ' ', '$firstName', ' ', '$lastName']"/>
+  <p-table styleClass="w-full p-10 text-lg" [value]="filterComponent.filteredValues!" *ngIf="values?.length">
+    <ng-template #header>
+      <tr>
+        <th *ngFor="let record of layout">
+          {{record.name}}
+        </th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-value>
+      <tr (click)="handleClick(value.id)" class="hover:bg-gray-200! hover:cursor-pointer!">
+        <td *ngFor="let row of layout">
+          {{value[row.attr]}}
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  <ng-template #footer>
+    <h1 class="font-bold text-lg text-red-800" *ngIf="error">{{error}}</h1>
+  </ng-template>
+</p-dialog>
